@@ -102,9 +102,9 @@ export const ProductListing = () => {
   );
 
   return (
-    <ContainerWrapper className="min-h-screen flex flex-col items-center my-24">
-      <div className="flex flex-col space-y-5 w-[55%] mx-auto">
-        <h2 className="text-center text-5xl font-semibold capitalize">
+    <ContainerWrapper className="min-h-screen flex flex-col items-center md:my-24">
+      <div className="flex flex-col space-y-5 w-full md:w-[55%] mx-auto">
+        <h2 className="text-center text-4xl md:text-5xl font-semibold capitalize">
           Unleash the Power of Custom AI Workflows
         </h2>
         <p className="text-center text-xl">
@@ -124,8 +124,8 @@ export const ProductListing = () => {
       </div>
 
       {/* Tabs */}
-      <div className="flex flex-col w-[70%] mx-auto">
-        <div className="flex space-x-4 mt-8 justify-center">
+      <div className="flex flex-col w-full md:w-[70%] mx-auto">
+        <div className="flex space-x-4 mt-8 justify-center md:overflow-x-auto overflow-x-scroll">
           {Object.keys(tabData).map((tab) => (
             <button
               key={tab}

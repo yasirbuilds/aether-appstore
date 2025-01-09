@@ -16,8 +16,8 @@ export const Header = () => {
 
   return (
     <header className="flex items-center justify-center w-full">
-      <nav className="hidden md:block fixed backdrop-blur-2xl top-0 left-0 right-0">
-        <div className="flex pt-2 items-center justify-between z-50 w-full px-12 container mx-auto">
+      <nav className="hidden md:block fixed backdrop-blur-2xl top-0 left-0 right-0 z-50">
+        <div className="flex pt-2 items-center justify-between w-full px-12 container mx-auto">
           <Logo />
           <div className="flex items-center">
             <ul className="flex items-center space-x-8 py-3">
@@ -47,10 +47,8 @@ export const Header = () => {
         </div>
       </nav>
 
-      <div className="flex md:hidden items-center justify-between p-3 w-full">
-        <Link href={"/"} className="text-xl font-semibold">
-          aether OS
-        </Link>
+      <div className="flex md:hidden items-center justify-between px-2 w-full fixed backdrop-blur-2xl top-0 left-0 right-0 z-50">
+        <Logo />
         <button onClick={toggleSidebar}>
           <RxHamburgerMenu className="text-3xl" />
         </button>
@@ -62,9 +60,7 @@ export const Header = () => {
         }`}
       >
         <div className="flex items-center justify-between p-3 w-full">
-          <Link href={"/"} className="text-xl font-semibold">
-            aether OS
-          </Link>
+          <Logo />
           <button onClick={toggleSidebar}>
             <IoClose className="text-4xl text-black bg-gradient-to-r from-primary to-secondary rounded-2xl p-1" />
           </button>
@@ -79,6 +75,17 @@ export const Header = () => {
               </Link>
             </ul>
           ))}
+          <div className="flex flex-col space-y-6">
+            <button className="bg-white/70 px-2 py-2 border rounded-md text-lg flex items-center w-[120px] justify-center">
+              {" "}
+              sign up
+            </button>
+            <button className="bg-white/70 px-2 py-2 rounded-md text-lg flex items-center w-[120px] justify-center">
+              {" "}
+              <IoIosLogIn className="mr-2" />
+              log in
+            </button>
+          </div>
         </div>
       </div>
     </header>

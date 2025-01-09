@@ -8,7 +8,7 @@ interface CardProps {
 
 export const Card = ({ title, description, imageSrc }: CardProps) => {
   return (
-    <div className="bg-white/40 backdrop-blur-2xl p-6 rounded-md shadow-lg cursor-pointer hover:scale-[1.02] transition duration-200 -z-10">
+    <div className="bg-white/40 backdrop-blur-2xl p-6 rounded-md shadow-lg cursor-pointer hover:scale-[1.02] transition duration-200">
       <div className="flex items-start justify-between space-x-3">
         <Image
           src={imageSrc}

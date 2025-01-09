@@ -7,7 +7,7 @@ export const Footer = () => {
     <ContainerWrapper>
       <footer className="w-[70%] mx-auto h-full">
         <div className="mt-8 pt-8 flex md:flex-row flex-col items-start justify-between">
-          <div className="flex flex-col space-y-8 mt-5">
+          <div className="flex flex-row md:flex-col space-x-6 md:space-x-0 mb-8 md:mb-0 md:space-y-8 mt-5">
             {SocialLinks?.map((item, index) => (
               <Link
                 key={index}

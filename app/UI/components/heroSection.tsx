@@ -2,9 +2,9 @@ import { ContainerWrapper } from "./containerWrapper";
 
 export const HeroSection = () => {
   return (
-    <section className="flex items-center justify-center min-h-[900px]">
-      <div className="bg-[url('/Marketplace-banner.png')] bg-no-repeat bg-bottom bg-contain min-h-[900px] absolute top-0 left-0 right-0 -z-10" />
-      <div className="flex flex-col items-center justify-center">
+    <section className="flex items-center justify-center md:min-h-[900px]">
+      <div className="bg-[url('/Marketplace-banner.png')] bg-no-repeat bg-bottom bg-contain min-h-[900px] absolute top-0 left-0 right-0 -z-10 md:block hidden" />
+      <div className="flex flex-col items-center justify-center pt-12 md:pt-0">
         <ContainerWrapper>
           <div className="w-full md:w-[50%]">
             <h1 className="text-5xl md:text-6xl font-bold">
