@@ -3,89 +3,17 @@ import { useState } from "react";
 import { Card } from "./card";
 import { ContainerWrapper } from "./containerWrapper";
 import { IoIosSearch } from "react-icons/io";
-
-// Define interfaces for the tab data and card data
-interface CardData {
-  id: number;
-  title: string;
-  description: string;
-  imageSrc: string;
-}
-
-interface TabData {
-  [key: string]: CardData[];
-}
-
-const tabData: TabData = {
-  featured: [
-    {
-      id: 1,
-      title: "AI Featured 1",
-      description: "Automate your tasks with powerful AI models.",
-      imageSrc: "/dummy_112.jpeg", // Add relevant image path
-    },
-    {
-      id: 2,
-      title: "AI Featured 2",
-      description:
-        "Streamline your development process with AI-driven workflows.",
-      imageSrc: "/dummy_2.png", // Add relevant image path
-    },
-  ],
-  Workflows: [
-    {
-      id: 1,
-      title: "AI Workflow 1",
-      description: "Automate your tasks with powerful AI models.",
-      imageSrc: "/dummy_112.jpeg", // Add relevant image path
-    },
-    {
-      id: 2,
-      title: "AI Workflow 2",
-      description:
-        "Streamline your development process with AI-driven workflows.",
-      imageSrc: "/dummy_2.png", // Add relevant image path
-    },
-  ],
-  Integrations: [
-    {
-      id: 1,
-      title: "Integration 1",
-      description: "Connect seamlessly with third-party services.",
-      imageSrc: "/dummy_112.jpeg", // Add relevant image path
-    },
-    {
-      id: 2,
-      title: "Integration 2",
-      description: "Enhance your platform with additional integrations.",
-      imageSrc: "/dummy_2.png", // Add relevant image path
-    },
-  ],
-  Tools: [
-    {
-      id: 1,
-      title: "Tool 1",
-      description: "Boost your workflow with this useful tool.",
-      imageSrc: "/dummy_112.jpeg", // Add relevant image path
-    },
-    {
-      id: 2,
-      title: "Tool 2",
-      description: "Increase productivity with this amazing tool.",
-      imageSrc: "/dummy_2.png", // Add relevant image path
-    },
-    {
-      id: 3,
-      title: "Tool 3",
-      description: "Increase productivity with this amazing tool.",
-      imageSrc: "/dummy_2.png", // Add relevant image path
-    },
-  ],
-};
+import { productData } from "@/data/productData";
+import { ProductDetail } from "./productDetail";
+import { IProductProps } from "@/types";
 
 export const ProductListing = () => {
-  const [selectedTab, setSelectedTab] = useState<string>("featured");
+  const [selectedTab, setSelectedTab] = useState<string>("Featured");
   const [searchQuery, setSearchQuery] = useState<string>("");
+  const [isModalOpen, setIsModalOpen] = useState<boolean>(false);
+  const [selectedProduct, setSelectedProduct] = useState<IProductProps | null>(
+    null
+  );
 
   const handleTabClick = (tab: string) => {
     setSelectedTab(tab);
@@ -95,10 +23,10 @@ export const ProductListing = () => {
     setSearchQuery(event.target.value);
   };
 
-  const filteredData = tabData[selectedTab].filter(
+  const filteredData = productData[selectedTab].filter(
     (card) =>
       card.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      card.description.toLowerCase().includes(searchQuery.toLowerCase())
+      card.shortDescription.toLowerCase().includes(searchQuery.toLowerCase())
   );
 
   return (
@@ -126,7 +54,7 @@ export const ProductListing = () => {
       {/* Tabs */}
       <div className="flex flex-col w-full md:w-[70%] mx-auto">
         <div className="flex space-x-4 mt-8 justify-center md:overflow-x-auto overflow-x-scroll">
-          {Object.keys(tabData).map((tab) => (
+          {Object.keys(productData).map((tab) => (
             <button
               key={tab}
               className={`py-2 px-6 text-lg font-medium ${
@@ -144,15 +72,30 @@ export const ProductListing = () => {
         {/* Content */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mt-8">
           {filteredData.map((card) => (
-            <Card
+            <div
+              className="w-full h-full"
               key={card.id}
-              title={card.title}
-              description={card.description}
-              imageSrc={card.imageSrc}
-            />
+              onClick={() => {
+                setIsModalOpen(true);
+                setSelectedProduct(card);
+              }}
+            >
+              <Card
+                title={card.title}
+                shortDescription={card.shortDescription}
+                imageSrc={card.imageSrc}
+              />
+            </div>
           ))}
         </div>
       </div>
+      {selectedProduct && (
+        <ProductDetail
+          isModalOpen={isModalOpen}
+          setIsModalOpen={setIsModalOpen}
+          selectedProduct={selectedProduct}
+        />
+      )}
     </ContainerWrapper>
   );
 };
