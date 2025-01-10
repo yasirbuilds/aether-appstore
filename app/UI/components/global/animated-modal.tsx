@@ -77,9 +77,9 @@ export const ModalBody = ({
 }) => {
   const { open, setOpen } = useModal();
 
-  useEffect(() => {
-    document.body.style.overflow = open ? "hidden" : "auto";
-  }, [open]);
+  // useEffect(() => {
+  //   document.body.style.overflow = open ? "hidden" : "auto";
+  // }, [open]);
 
   const modalRef: any = useRef<HTMLDivElement>(null);
   useOutsideClick(modalRef, () => setOpen(false));
