@@ -6,16 +6,22 @@ import { RxHamburgerMenu } from "react-icons/rx";
 import { navigationItems } from "@/data/navigationData";
 import { Logo } from "../../logo";
 import { IoIosLogIn } from "react-icons/io";
+import { usePathname } from "next/navigation";
 
 export const Header = () => {
   const [isSidebarOpen, setSidebarOpen] = useState(false);
+  const pathname = usePathname();
 
   const toggleSidebar = () => {
     setSidebarOpen(!isSidebarOpen);
   };
 
+  const hideHeader = ["/sign-up", "/login"].includes(pathname)
+    ? "hidden"
+    : "block";
+
   return (
-    <header className="flex items-center justify-center w-full">
+    <header className={`flex items-center justify-center w-full ${hideHeader}`}>
       <nav className="hidden md:block fixed backdrop-blur-2xl top-0 left-0 right-0 z-50">
         <div className="flex pt-2 items-center justify-between w-full px-12 container mx-auto">
           <Logo />
@@ -33,15 +39,19 @@ export const Header = () => {
               ))}
             </ul>
             <div className="flex items-center space-x-2 ml-12">
-              <button className="bg-white/70 px-2 py-2 border rounded-md text-lg flex items-center w-[120px] justify-center">
-                {" "}
-                sign up
-              </button>
-              <button className="bg-white/70 px-2 py-2 rounded-md text-lg flex items-center w-[120px] justify-center">
-                {" "}
-                <IoIosLogIn className="mr-2" />
-                log in
-              </button>
+              <Link href="/sign-up">
+                <button className="bg-white/70 px-2 py-2 border rounded-md text-lg flex items-center w-[120px] justify-center">
+                  {" "}
+                  sign up
+                </button>
+              </Link>
+              <Link href="/login">
+                <button className="bg-white/70 px-2 py-2 rounded-md text-lg flex items-center w-[120px] justify-center">
+                  {" "}
+                  <IoIosLogIn className="mr-2" />
+                  log in
+                </button>
+              </Link>
             </div>
           </div>
         </div>
@@ -76,15 +86,19 @@ export const Header = () => {
             </ul>
           ))}
           <div className="flex flex-col space-y-6">
-            <button className="bg-white/70 px-2 py-2 border rounded-md text-lg flex items-center w-[120px] justify-center">
-              {" "}
-              sign up
-            </button>
-            <button className="bg-white/70 px-2 py-2 rounded-md text-lg flex items-center w-[120px] justify-center">
-              {" "}
-              <IoIosLogIn className="mr-2" />
-              log in
-            </button>
+            <Link href="/sign-up">
+              <button className="bg-white/70 px-2 py-2 border rounded-md text-lg flex items-center w-[120px] justify-center">
+                {" "}
+                sign up
+              </button>
+            </Link>
+            <Link href="/login">
+              <button className="bg-white/70 px-2 py-2 rounded-md text-lg flex items-center w-[120px] justify-center">
+                {" "}
+                <IoIosLogIn className="mr-2" />
+                log in
+              </button>
+            </Link>
           </div>
         </div>
       </div>

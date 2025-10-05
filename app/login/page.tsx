@@ -1,8 +1,10 @@
 "use client";
 
 import { Formik, Form, Field, ErrorMessage, FormikHelpers } from "formik";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { SIGN_IN } from "@/data/validation";
+import Image from "next/image";
+import Link from "next/link";
 
 interface LoginFormValues {
   username: string;
@@ -11,6 +13,18 @@ interface LoginFormValues {
 
 const Login = () => {
   const [showPassword, setShowPassword] = useState(false);
+  const [isBlinking, setIsBlinking] = useState(false);
+
+  useEffect(() => {
+    const blinkInterval = setInterval(() => {
+      setIsBlinking(true);
+      setTimeout(() => {
+        setIsBlinking(false);
+      }, 130);
+    }, 4000);
+
+    return () => clearInterval(blinkInterval);
+  }, []);
 
   const initialValues: LoginFormValues = {
     username: "",
@@ -32,6 +46,15 @@ const Login = () => {
 
   return (
     <div className="min-h-screen flex flex-col justify-center items-center">
+      <Link href="/" className="w-full h-full flex justify-center mb-5">
+        <Image
+          src="/aether.svg"
+          alt="avatar"
+          height={90}
+          width={90}
+          className=""
+        />
+      </Link>
       <Formik
         initialValues={initialValues}
         validationSchema={SIGN_IN}
@@ -39,6 +62,51 @@ const Login = () => {
       >
         {({ isSubmitting, errors, touched }) => (
           <Form className="bg-white md:w-1/3 mx-auto shadow-2xl text-black md:p-10 p-5 w-10/12 rounded-lg">
+            <div className="flex items-center justify-center">
+              <div
+                className="bg-[url('/bg-rounded.png')] bg-center bg-cover bg-no-repeat h-[140px] w-[140px] overflow-hidden relative group"
+                style={{ clipPath: "circle(50% at center)" }}
+              >
+                <div className="move-element w-full h-full relative">
+                  <Image
+                    src="/avatar.png"
+                    alt="avatar"
+                    height={120}
+                    width={120}
+                    className="absolute left-0 right-0 mx-auto -bottom-1.5 bouncing-element"
+                  />
+
+                  {/* Consolidated eye images with more explicit positioning */}
+                  <div className="absolute bottom-10 left-0 right-0 mx-auto flex justify-center group">
+                    <Image
+                      src="/open_eyes.png"
+                      alt="open eyes"
+                      height={40}
+                      width={40}
+                      className={`move-element group-hover:opacity-0 transition-opacity duration-300 ${
+                        isBlinking ? "opacity-0" : "opacity-100"
+                      }`}
+                    />
+                    <Image
+                      src="/blink_eyes.png"
+                      alt="blinking eyes"
+                      height={40}
+                      width={40}
+                      className={`absolute move-element transition-opacity duration-300 ${
+                        isBlinking ? "opacity-100" : "opacity-0"
+                      } group-hover:opacity-0`}
+                    />
+                    <Image
+                      src="/close_eyes.png"
+                      alt="close eyes"
+                      height={40}
+                      width={40}
+                      className={`absolute move-element opacity-0 group-hover:opacity-100 transition-opacity duration-300`}
+                    />
+                  </div>
+                </div>
+              </div>
+            </div>
             <h2 className="!text-gray-800 font-bold text-2xl border-b border-gray-300 pb-5">
               Sign In
             </h2>
@@ -94,18 +162,21 @@ const Login = () => {
                 className="text-red-500 text-sm"
               />
             </div>
-
-            <button
-              type="submit"
-              disabled={isSubmitting}
-              className="capitalize w-full border font-semibold bg-gray-100 mt-7 p-2 rounded-md hover:bg-gray-200 disabled:opacity-50"
-            >
-              Sign In
-            </button>
-            <div className="flex justify-center mt-5">
-              <button className="font-semibold text-gray-800 underline">
-                Create Account
+            <Link href="/login">
+              <button
+                type="submit"
+                disabled={isSubmitting}
+                className="capitalize w-full border font-semibold bg-gray-100 mt-7 p-2 rounded-md hover:bg-gray-200 disabled:opacity-50"
+              >
+                Sign In
               </button>
+            </Link>
+            <div className="flex justify-center mt-5">
+              <Link href="/sign-up">
+                <button className="font-semibold text-gray-800 underline">
+                  Create Account
+                </button>
+              </Link>
             </div>
           </Form>
         )}

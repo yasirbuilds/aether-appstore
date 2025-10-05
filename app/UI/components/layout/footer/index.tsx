@@ -1,11 +1,19 @@
+"use client";
+
 import Link from "next/link";
 import { ContainerWrapper } from "../../containerWrapper";
 import { FooterData, SocialLinks } from "@/data/footerData";
+import { usePathname } from "next/navigation";
 
 export const Footer = () => {
+  const pathname = usePathname();
+  const hideFooter = ["/sign-up", "/login"].includes(pathname)
+    ? "hidden"
+    : "block";
+
   return (
     <ContainerWrapper>
-      <footer className="w-[70%] mx-auto h-full">
+      <footer className={`w-[70%] mx-auto h-full ${hideFooter}`}>
         <div className="mt-8 pt-8 flex md:flex-row flex-col items-start justify-between">
           <div className="flex flex-row md:flex-col space-x-6 md:space-x-0 mb-8 md:mb-0 md:space-y-8 mt-5">
             {SocialLinks?.map((item, index) => (

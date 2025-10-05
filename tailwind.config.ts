@@ -19,6 +19,8 @@ export default {
       },
       animation: {
         aurora: "aurora 60s linear infinite",
+        bounce: "bounce 1s infinite",
+        move: "move 2s infinite",
       },
       keyframes: {
         aurora: {
@@ -28,6 +30,16 @@ export default {
           to: {
             backgroundPosition: "350% 50%, 350% 50%",
           },
+        },
+        bounce: {
+          "0%": { transform: "translateY(0)" },
+          "50%": { transform: "translateY(-4px)" },
+          "100%": { transform: "translateY(0)" },
+        },
+        move: {
+          "0%": { transform: "rotate(-4deg)" },
+          "50%": { transform: "rotate(4deg)" },
+          "100%": { transform: "rotate(-4deg)" },
         },
       },
     },
